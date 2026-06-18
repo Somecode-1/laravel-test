@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #172033;
+    font-family: var(--font-sans);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    background: #1769e0;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 18px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+button.secondary {
+    background: #e8edf5;
+    color: #172033;
+}
+
+input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #172033;
+    min-height: 44px;
+    padding: 0 12px;
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.auth-layout {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+}
+
+.auth-card,
+.panel {
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgb(15 23 42 / 8%);
+}
+
+.auth-card {
+    display: grid;
+    gap: 20px;
+    width: min(420px, 100%);
+    padding: 28px;
+}
+
+.auth-card h1,
+.topbar h1 {
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.settings-layout {
+    display: grid;
+    gap: 18px;
+    margin: 0 auto;
+    max-width: 1120px;
+    padding: 28px 20px 48px;
+}
+
+.topbar {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.topbar-actions,
+.form-actions,
+.pagination {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+}
+
+.topbar-actions span {
+    color: #64748b;
+}
+
+.panel {
+    padding: 20px;
+}
+
+.organization-form {
+    display: grid;
+    gap: 16px;
+}
+
+.summary {
+    align-items: start;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr auto;
+}
+
+.summary h2,
+.section-title h2 {
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.organization-details {
+    display: grid;
+    gap: 8px 14px;
+    grid-template-columns: max-content 1fr;
+    margin-top: 16px;
+}
+
+.organization-details dt {
+    color: #64748b;
+}
+
+.organization-details dd {
+    margin: 0;
+}
+
+.metrics {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+}
+
+.metrics div {
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    display: grid;
+    gap: 6px;
+    min-width: 110px;
+    padding: 14px;
+}
+
+.metrics span,
+.muted,
+.section-title span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.metrics strong {
+    font-size: 24px;
+}
+
+.reviews-panel {
+    display: grid;
+    gap: 18px;
+}
+
+.section-title {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.reviews-list {
+    display: grid;
+    gap: 12px;
+}
+
+.review-item {
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+}
+
+.review-item header {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.review-item header span,
+.rating {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.review-item p {
+    color: #334155;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.pagination {
+    justify-content: center;
+}
+
+.alert,
+.empty-state,
+.center-state {
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.alert.error {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.alert.info,
+.center-state {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.empty-state {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.eyebrow {
+    color: #1769e0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+    .topbar,
+    .topbar-actions,
+    .form-actions,
+    .summary,
+    .review-item header {
+        align-items: stretch;
+        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+}
